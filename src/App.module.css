@@ -1,0 +1,84 @@
+.app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  /* 不用 backdrop-filter：捲動時每一幀都要重算模糊，低階手機會掉幀 */
+  background: rgb(251 248 243 / 97%);
+  border-bottom: 1px solid var(--line);
+  /* 換頁時頁首自成一層，保持不動，只有內容轉場 */
+  view-transition-name: topbar;
+}
+
+.topbarInner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  max-width: 1160px;
+  min-height: 60px;
+  margin: 0 auto;
+  padding: 8px max(16px, env(safe-area-inset-left));
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 800;
+  font-size: 1.0625rem;
+  letter-spacing: 0.04em;
+}
+
+.brand img {
+  border-radius: 8px;
+}
+
+.main {
+  flex: 1;
+  width: 100%;
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 20px 16px 40px;
+}
+
+.previewScreen {
+  display: grid;
+  gap: 16px;
+}
+
+.previewTitle {
+  font-size: clamp(1.5rem, 5vw, 2rem);
+}
+
+.footer {
+  border-top: 1px solid var(--line);
+  padding: 16px;
+}
+
+.footer p {
+  max-width: 1112px;
+  margin: 0 auto;
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+
+@media (min-width: 768px) {
+  .main {
+    padding: 32px 24px 56px;
+  }
+
+  .topbarInner {
+    padding-inline: 24px;
+  }
+
+  .footer {
+    padding: 20px 24px;
+  }
+}

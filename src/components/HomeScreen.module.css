@@ -1,0 +1,254 @@
+.hero {
+  display: grid;
+  grid-template-areas:
+    'head'
+    'thumb'
+    'actions'
+    'how';
+  gap: 20px;
+}
+
+.head {
+  grid-area: head;
+  display: grid;
+  gap: 10px;
+}
+
+.eyebrow {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--green);
+}
+
+.title {
+  font-size: clamp(1.75rem, 7vw, 3.25rem);
+  line-height: 1.2;
+  letter-spacing: 0.01em;
+}
+
+.nowrap {
+  white-space: nowrap;
+}
+
+.lead {
+  color: var(--muted);
+  font-size: 1rem;
+  max-width: 32em;
+}
+
+.thumb {
+  grid-area: thumb;
+  margin: 0;
+}
+
+.thumbImage {
+  position: relative;
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  aspect-ratio: 800 / 560;
+  background: #efe6d8;
+}
+
+.thumbImage img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@media (hover: hover) {
+  .thumbImage img {
+    transition: transform 0.6s var(--ease-out);
+  }
+
+  .thumb:hover .thumbImage img {
+    transform: scale(1.03);
+  }
+}
+
+/* 首次進場：動作區與說明依序浮上。標題與縮圖不做淡入，避免延後首屏內容（LCP） */
+.intro .actions,
+.intro .how {
+  animation: fade-up 0.6s var(--ease-out) both;
+}
+
+.intro .actions {
+  animation-delay: 0.12s;
+}
+
+.intro .how {
+  animation-delay: 0.24s;
+}
+
+.arrow {
+  transition: transform 0.25s var(--ease-out);
+}
+
+.mainBtn:hover .arrow,
+.mainBtn:focus-visible .arrow {
+  transform: translateX(4px);
+}
+
+.loadingRow,
+.errorCard {
+  animation: fade-up 0.3s var(--ease-out) both;
+}
+
+.badge {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 88%);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.thumbCaption {
+  margin-top: 8px;
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+.actions {
+  grid-area: actions;
+  display: grid;
+  gap: 16px;
+}
+
+.demoPath {
+  display: grid;
+  gap: 10px;
+}
+
+.mainBtn {
+  width: 100%;
+  min-height: 56px;
+  font-size: 1.0625rem;
+}
+
+.spinner {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2.5px solid rgb(255 255 255 / 40%);
+  border-top-color: #fff;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.loadingRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 6px 6px 6px 14px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+}
+
+.loadingText {
+  font-weight: 600;
+}
+
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+
+.divider::before,
+.divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+}
+
+.errorCard {
+  display: grid;
+  gap: 6px;
+  padding: 18px;
+  border-radius: var(--radius);
+  background: var(--danger-soft);
+  border-left: 4px solid var(--danger);
+}
+
+.errorTitle {
+  font-weight: 700;
+  font-size: 1.125rem;
+  color: var(--danger);
+}
+
+.errorText {
+  color: var(--text);
+}
+
+.errorActions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.how {
+  grid-area: how;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+.how li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.how li span {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--green-soft);
+  color: var(--green);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+@media (min-width: 900px) {
+  .hero {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    grid-template-areas:
+      'head thumb'
+      'actions thumb'
+      'how thumb';
+    grid-template-rows: auto auto 1fr;
+    column-gap: 56px;
+    row-gap: 28px;
+    align-items: start;
+    padding-top: 24px;
+  }
+
+  .thumb {
+    align-self: center;
+  }
+
+  .actions {
+    max-width: 440px;
+  }
+}

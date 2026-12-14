@@ -1,0 +1,308 @@
+.card {
+  display: grid;
+  gap: 14px;
+  padding: 20px;
+  border-radius: var(--radius);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+}
+
+.sticky {
+  position: sticky;
+  top: 60px;
+  z-index: 2;
+  display: grid;
+  gap: 12px;
+  margin: -8px -8px 0;
+  padding: 8px;
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+}
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 16px;
+}
+
+.title {
+  font-size: 1.25rem;
+  line-height: 1.35;
+}
+
+.count {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--green);
+}
+
+.bar {
+  height: 10px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  overflow: hidden;
+}
+
+.fill {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--green);
+  transform-origin: left center;
+  transition: transform 0.55s var(--ease-out);
+  will-change: transform;
+}
+
+/* 全部完成時，進度條掃過一道光 */
+.fillDone {
+  background:
+    linear-gradient(100deg, transparent 30%, rgb(255 255 255 / 55%) 50%, transparent 70%) no-repeat,
+    var(--green);
+  background-size:
+    50% 100%,
+    auto;
+  animation: shine 0.9s ease 0.35s both;
+}
+
+@keyframes shine {
+  from {
+    background-position:
+      -100% 0,
+      0 0;
+  }
+  to {
+    background-position:
+      250% 0,
+      0 0;
+  }
+}
+
+/* 數字變動時輕輕彈一下（key 改變會重新觸發） */
+.bump {
+  display: inline-block;
+  animation: bump 0.35s var(--ease-spring);
+}
+
+@keyframes bump {
+  from {
+    transform: translateY(-35%) scale(1.25);
+    opacity: 0.4;
+  }
+}
+
+.next {
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+.next strong {
+  color: var(--text);
+}
+
+.done {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  background: var(--green-soft);
+  color: var(--green);
+  font-weight: 700;
+  animation: pop-in 0.45s var(--ease-spring) both;
+}
+
+@keyframes pop-in {
+  from {
+    transform: scale(0.94);
+    opacity: 0;
+  }
+}
+
+.checkIcon {
+  flex: none;
+  overflow: visible;
+}
+
+.checkCircle {
+  transform-origin: center;
+  animation: pop 0.4s var(--ease-spring) 0.1s both;
+}
+
+.checkMark {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: draw 0.4s var(--ease-out) 0.35s forwards;
+}
+
+@keyframes draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* 完成時從勾勾向外散開的小彩點（純 CSS、只動 transform/opacity） */
+.burst {
+  position: absolute;
+  left: 25px;
+  top: 50%;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+.burst i {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  margin: -4px;
+  border-radius: 2px;
+  background: var(--accent);
+  opacity: 0;
+  transform: rotate(calc(var(--i) * 36deg)) translateY(0);
+  animation: burst 0.9s var(--ease-out) 0.25s;
+}
+
+.burst i:nth-child(3n + 1) {
+  background: var(--green);
+  border-radius: 50%;
+}
+
+.burst i:nth-child(3n + 2) {
+  background: #d9634b;
+}
+
+@keyframes burst {
+  0% {
+    opacity: 1;
+    transform: rotate(calc(var(--i) * 36deg)) translateY(0) scale(1);
+  }
+  60% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: rotate(calc(var(--i) * 36deg)) translateY(-42px) scale(0.5);
+  }
+}
+
+.list {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 24px 28px minmax(0, 1fr);
+  align-items: start;
+  gap: 12px;
+  min-height: 56px;
+  padding: 14px;
+  border-radius: var(--radius-sm);
+  border: 2px solid var(--line);
+  background: var(--surface);
+  cursor: pointer;
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    transform 0.1s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.row:hover {
+  border-color: #c9bda9;
+}
+
+.row:has(.checkbox:focus-visible) {
+  outline: 3px solid var(--green);
+  outline-offset: 2px;
+}
+
+.rowChecked {
+  background: var(--green-soft);
+  border-color: #b9d0c1;
+}
+
+.checkbox {
+  width: 22px;
+  height: 22px;
+  margin: 3px 0 0;
+  accent-color: var(--green);
+  cursor: pointer;
+}
+
+.checkbox:focus-visible {
+  outline: none;
+}
+
+.num {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--surface-2);
+  color: var(--muted);
+  font-weight: 700;
+  font-size: 0.875rem;
+}
+
+.num {
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.rowChecked .num {
+  background: var(--green);
+  color: #fff;
+  animation: pop 0.4s var(--ease-spring);
+}
+
+@keyframes pop {
+  0% {
+    transform: scale(0.6);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.row:active {
+  transform: scale(0.99);
+}
+
+.text {
+  display: grid;
+  gap: 2px;
+}
+
+.stepTitle {
+  font-weight: 700;
+  font-size: 1.0625rem;
+}
+
+.rowChecked .stepTitle {
+  color: var(--green);
+}
+
+.hint {
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+@media (min-width: 768px) {
+  .card {
+    padding: 28px;
+  }
+
+  .title {
+    font-size: 1.375rem;
+  }
+}
